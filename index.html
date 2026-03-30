@@ -1,0 +1,305 @@
+
+
+
+  <!DOCTYPE html>
+<html>
+<head>
+  {
+  "name": "Gra terenowa – Adam Sapieha",
+  "short_name": "Gra Sapieha",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4b00ff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+<meta charset="UTF-8">
+<title>Gra terenowa – Śladami Adama Sapiehy</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f") center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+/* aplikacja */
+
+.app{
+background:rgba(255,255,255,0.95);
+width:460px;
+border-radius:20px;
+padding:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* nagłówek */
+
+.header{
+text-align:center;
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+/* półka */
+
+.polka{
+display:flex;
+justify-content:center;
+align-items:flex-end;
+gap:8px;
+position:relative;
+padding-bottom:18px;
+margin-bottom:25px;
+}
+
+.polka::after{
+content:"";
+position:absolute;
+bottom:0;
+height:16px;
+width:100%;
+background:#7a4a21;
+border-radius:5px;
+}
+
+/* książki */
+
+.ksiazka{
+width:65px;
+height:160px;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+writing-mode:vertical-rl;
+text-orientation:mixed;
+font-weight:bold;
+cursor:pointer;
+border-radius:6px 6px 2px 2px;
+box-shadow:4px 4px 10px rgba(0,0,0,0.4);
+transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.ksiazka:hover{
+transform:translateY(-15px) scale(1.05);
+box-shadow:6px 8px 18px rgba(0,0,0,0.5);
+}
+
+/* kolory */
+
+.b1{background:#c0392b;}
+.b2{background:#2980b9;}
+.b3{background:#27ae60;}
+.b4{background:#f39c12;}
+
+/* sekcje */
+
+.miejsce{
+display:none;
+animation:fade 0.4s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#2d7ef7;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#1b5fcc;
+}
+
+img{
+width:100%;
+border-radius:8px;
+margin-top:10px;
+}
+
+/* panel odpowiedzi */
+
+#wyniki{
+display:none;
+background:#f4f6f8;
+padding:15px;
+border-radius:10px;
+margin-top:15px;
+}
+
+</style>
+
+<script>
+
+function pokaz(id){
+
+document.querySelectorAll(".miejsce").forEach(m=>{
+m.style.display="none";
+});
+
+document.getElementById(id).style.display="block";
+
+}
+
+function pokazOdpowiedzi(){
+
+let tekst="";
+
+for(let i=1;i<=10;i++){
+
+let pole=document.getElementById("a"+i);
+
+if(pole){
+tekst+="Odpowiedź "+i+": "+pole.value+"<br>";
+}
+
+}
+
+document.getElementById("lista").innerHTML=tekst;
+
+document.getElementById("wyniki").style.display="block";
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">
+Gra terenowa – Adam Sapieha
+</div>
+
+<div class="polka">
+
+<div class="ksiazka b1" onclick="pokaz('m1')">Park Jordana</div>
+
+<div class="ksiazka b2" onclick="pokaz('m2')">Pałac</div>
+
+<div class="ksiazka b3" onclick="pokaz('m3')">Planty</div>
+
+<div class="ksiazka b4" onclick="pokaz('m4')">Dom Kultury</div>
+
+</div>
+
+
+<div id="m1" class="miejsce">
+
+<h3>Pomnik w Parku Jordana</h3>
+
+<p>Jaką funkcję pełnił Adam Sapieha?</p>
+<input id="a1">
+
+<p>W jakim mieście znajduje się Park Jordana?</p>
+<input id="a2">
+
+<p>Jak nazywano Adama Sapiehę?</p>
+<input id="a3">
+
+</div>
+
+
+<div id="m2" class="miejsce">
+
+<h3>Pałac Arcybiskupi</h3>
+
+<p>Komu poświęcony jest dom kultury?</p>
+<input id="a4">
+
+<p>Jaką funkcję pełnił Sapieha w Kościele?</p>
+<input id="a5">
+
+<p>W jakim mieście znajduje się to miejsce?</p>
+<input id="a6">
+
+</div>
+
+
+<div id="m3" class="miejsce">
+
+<h3>Pomnik na Plantach</h3>
+
+<p>W jakim mieście znajdują się Planty?</p>
+<input id="a7">
+
+<p>Kogo przedstawia pomnik?</p>
+<input id="a8">
+
+<p>Jaką rolę odegrał Sapieha w historii miasta?</p>
+<input id="a9">
+
+</div>
+
+
+<div id="m4" class="miejsce">
+
+<h3>Katolicki Dom Kultury</h3>
+
+<p>Z jakim papieżem związane jest to miejsce?</p>
+<input id="a10">
+
+<h4>Gratulacje! Ukończyłeś grę terenową.</h4>
+
+<button onclick="pokazOdpowiedzi()">Pokaż moje odpowiedzi</button>
+  <script>
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+
+</script>
+
+</div>
+
+
+<div id="wyniki">
+
+<h3>Twoje odpowiedzi</h3>
+
+<div id="lista"></div>
+
+</div>
+
+</div>
+
+</body>
+</html>
